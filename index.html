@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>func1on — Video Editor &amp; Developer</title>
+<meta name="description" content="Portfolio of func1on (Pepa) — video editing for creators and software development." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+<div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="scroll-bar" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">func1on<span class="brand__dot">.</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main navigation">
+      <a href="#editing">Editing</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#code">Development</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- ▼ DISCORD — change name & ID here -->
+    <a class="discord-pill"
+       href="https://discord.com/users/628395112547876896"
+       target="_blank" rel="noopener noreferrer"
+       title="View on Discord">
+      <span class="discord-pill__avatar">
+        <img id="avatarImg" src="assets/avatar.png" data-fallback="assets/avatar.svg" alt="Discord avatar of Pepa" width="34" height="34" />
+        <i class="discord-pill__status" aria-hidden="true"></i>
+      </span>
+      <span class="discord-pill__meta">
+        <strong>Pepa</strong>
+        <small>Discord</small>
+      </span>
+      <svg class="discord-pill__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.57A19.8 19.8 0 0 0 15.43 3c-.24.42-.5.98-.69 1.43a18.3 18.3 0 0 0-5.49 0C9.06 3.98 8.79 3.42 8.55 3a19.7 19.7 0 0 0-4.9 1.57C.55 9.21-.29 13.73.13 18.19A19.9 19.9 0 0 0 6.15 21c.49-.66.92-1.37 1.29-2.11-.71-.27-1.38-.6-2.02-.98.17-.13.34-.26.5-.4a14.2 14.2 0 0 0 12.15 0c.16.14.33.27.5.4-.64.38-1.32.71-2.03.98.37.74.8 1.45 1.29 2.11a19.9 19.9 0 0 0 6.03-2.81c.5-5.17-.84-9.65-3.54-13.62ZM8.02 15.45c-1.18 0-2.15-1.09-2.15-2.42 0-1.34.95-2.43 2.15-2.43s2.17 1.1 2.15 2.43c0 1.33-.95 2.42-2.15 2.42Zm7.96 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.34.95-2.43 2.15-2.43s2.16 1.1 2.14 2.43c0 1.33-.94 2.42-2.14 2.42Z"/></svg>
+    </a>
+
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <span class="badge reveal">
+      <i class="badge__dot"></i> 2 slots open this month
+    </span>
+
+    <h1 class="hero__title reveal" data-delay="1">
+      Video editor.<br />
+      <span class="grad">And developer.</span>
+    </h1>
+
+    <p class="hero__sub reveal" data-delay="2">
+      I'm <strong>func1on</strong> — also known as <strong>Pepa</strong>. I cut videos for
+      creators and build software when the timeline is exported. Two crafts,
+      one standard: it ships when it's actually good.
+    </p>
+
+    <div class="hero__cta reveal" data-delay="3">
+      <a href="#editing" class="btn btn--primary magnetic">
+        Watch the work
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="https://discord.com/users/628395112547876896" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+        Start a project
+      </a>
+    </div>
+
+    <!-- Featured player — plays inline, links out to YouTube -->
+    <div class="reel reveal" data-delay="4">
+      <div class="reel__glow" aria-hidden="true"></div>
+
+      <div class="reel__frame media player"
+           data-yt="BMnjcC3Wtlk"
+           data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+        <img class="media__poster" src="https://i.ytimg.com/vi/BMnjcC3Wtlk/maxresdefault.jpg" alt="Minecraft mit Luca — DER BEGINN" />
+        <span class="media__scan" aria-hidden="true"></span>
+        <button class="playbtn" aria-label="Play the series here">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <span class="media__label">Minecraft mit Luca · edited by me</span>
+        <a class="media__out"
+           href="https://www.youtube.com/watch?v=BMnjcC3Wtlk&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE"
+           target="_blank" rel="noopener noreferrer">
+          Watch on YouTube ↗
+        </a>
+      </div>
+
+      <!-- Decorative edit timeline -->
+      <div class="timeline" aria-hidden="true">
+        <span class="timeline__head"></span>
+        <div class="timeline__wave" id="wave"></div>
+      </div>
+    </div>
+
+    <div class="hero__stats reveal">
+      <div class="stat"><b class="count" data-to="100" data-suffix="M+">0</b><span>Views generated</span></div>
+      <div class="stat"><b class="count" data-to="15" data-suffix="+">0</b><span>Episodes edited</span></div>
+      <div class="stat"><b class="count" data-to="7">0</b><span>Apps &amp; plugins shipped</span></div>
+      <div class="stat"><b>48h</b><span>Avg. turnaround</span></div>
+    </div>
+  </div>
+
+  <div class="hero__fade" aria-hidden="true"></div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>After Effects</span><i>◆</i><span>Premiere Pro</span><i>◆</i><span>Motion Design</span><i>◆</i>
+    <span>Color Grading</span><i>◆</i><span>Sound Design</span><i>◆</i><span>Java</span><i>◆</i>
+    <span>TypeScript</span><i>◆</i><span>Rust</span><i>◆</i><span>React</span><i>◆</i>
+    <span>After Effects</span><i>◆</i><span>Premiere Pro</span><i>◆</i><span>Motion Design</span><i>◆</i>
+    <span>Color Grading</span><i>◆</i><span>Sound Design</span><i>◆</i><span>Java</span><i>◆</i>
+    <span>TypeScript</span><i>◆</i><span>Rust</span><i>◆</i><span>React</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ══════════ CLIENT / CREDIT ══════════ -->
+<section class="section section--tight" id="clients">
+  <div class="wrap">
+    <div class="client reveal">
+      <div class="client__glow" aria-hidden="true"></div>
+
+      <div class="client__left">
+        <span class="eyebrow">Trusted by creators</span>
+        <h2>I edit for <span class="grad">laserluca</span></h2>
+        <p>
+          I cut the full <strong>“Minecraft mit Luca”</strong> series for his channel.
+          Across every project I've edited, the videos have pulled in
+          <strong>over 100 million views</strong> combined.
+        </p>
+        <div class="client__actions">
+          <a href="https://www.youtube.com/playlist?list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer" class="btn btn--primary magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__yt"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            Watch the series
+          </a>
+          <a href="https://www.youtube.com/@luca" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+            Visit the channel
+          </a>
+        </div>
+      </div>
+
+      <a class="creator" href="https://www.youtube.com/@luca" target="_blank" rel="noopener noreferrer">
+        <span class="creator__avatar">
+          <img id="lucaImg" src="assets/luca.svg" alt="laserluca on YouTube" width="72" height="72" />
+        </span>
+        <span class="creator__meta">
+          <strong>laserluca</strong>
+          <small>@luca · YouTube</small>
+        </span>
+        <span class="creator__stat"><b>100M+</b><i>views edited</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PART I ══════════ -->
+<div class="part reveal" id="editing">
+  <div class="wrap part__inner">
+    <span class="part__num">I</span>
+    <div>
+      <h2>Video Editing</h2>
+      <p>Series editing, storytelling, pacing and sound — start to finish.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WORK ══════════ -->
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="eyebrow">01 — Selected work</span>
+      <h2>Edits people finish</h2>
+      <p>Real episodes from the series I cut. Play them right here, or click the title to open them on YouTube.</p>
+    </header>
+
+    <div class="vgrid">
+      <article class="vcard vcard--wide tilt reveal">
+        <div class="vcard__media media player" data-yt="aLh9_ZdyWMU" data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+          <img class="media__poster" src="https://i.ytimg.com/vi/aLh9_ZdyWMU/hqdefault.jpg" alt="ICH BAUE MEIN TRAUMHAUS" />
+          <span class="media__scan" aria-hidden="true"></span>
+          <button class="playbtn playbtn--sm" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <a class="media__out" href="https://www.youtube.com/watch?v=aLh9_ZdyWMU&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div class="vcard__body">
+          <span class="tag tag--accent">Featured · laserluca</span>
+          <h3><a href="https://www.youtube.com/watch?v=aLh9_ZdyWMU&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">ICH BAUE MEIN TRAUMHAUS</a></h3>
+          <p>Build-episode with time-lapse pacing, clean transitions and layered sound design so the construction never drags.</p>
+          <ul class="chips"><li>Premiere Pro</li><li>After Effects</li><li>Sound Design</li></ul>
+        </div>
+      </article>
+
+      <article class="vcard tilt reveal" data-delay="1">
+        <div class="vcard__media media player" data-yt="i3mLwXTgXag" data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+          <img class="media__poster" src="https://i.ytimg.com/vi/i3mLwXTgXag/hqdefault.jpg" alt="DIE GROSSE PIRATEN-FOLGE" />
+          <span class="media__scan" aria-hidden="true"></span>
+          <button class="playbtn playbtn--sm" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <a class="media__out" href="https://www.youtube.com/watch?v=i3mLwXTgXag&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div class="vcard__body">
+          <span class="tag">Storytelling</span>
+          <h3><a href="https://www.youtube.com/watch?v=i3mLwXTgXag&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">DIE GROSSE PIRATEN-FOLGE</a></h3>
+          <p>A themed special cut like a short film — cold open, build-up and a payoff at the end.</p>
+          <ul class="chips"><li>Story Edit</li><li>SFX</li></ul>
+        </div>
+      </article>
+
+      <article class="vcard tilt reveal" data-delay="2">
+        <div class="vcard__media media player" data-yt="K0M647VATJE" data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+          <img class="media__poster" src="https://i.ytimg.com/vi/K0M647VATJE/hqdefault.jpg" alt="ICH SPRENGE DIE WÜSTE MIT TNT" />
+          <span class="media__scan" aria-hidden="true"></span>
+          <button class="playbtn playbtn--sm" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <a class="media__out" href="https://www.youtube.com/watch?v=K0M647VATJE&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div class="vcard__body">
+          <span class="tag">Action</span>
+          <h3><a href="https://www.youtube.com/watch?v=K0M647VATJE&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">TNT IN DER WÜSTE</a></h3>
+          <p>Fast cutting, impact frames and a mix that makes every explosion land properly.</p>
+          <ul class="chips"><li>Fast Cuts</li><li>Mixing</li></ul>
+        </div>
+      </article>
+
+      <article class="vcard tilt reveal">
+        <div class="vcard__media media player" data-yt="in2VqBJSg2g" data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+          <img class="media__poster" src="https://i.ytimg.com/vi/in2VqBJSg2g/hqdefault.jpg" alt="DIE ZOMBIE APOKALYPSE" />
+          <span class="media__scan" aria-hidden="true"></span>
+          <button class="playbtn playbtn--sm" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <a class="media__out" href="https://www.youtube.com/watch?v=in2VqBJSg2g&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div class="vcard__body">
+          <span class="tag">Atmosphere</span>
+          <h3><a href="https://www.youtube.com/watch?v=in2VqBJSg2g&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">DIE ZOMBIE APOKALYPSE</a></h3>
+          <p>Darker grade, tension built through ambience and cuts that hold a second longer.</p>
+          <ul class="chips"><li>Color Grading</li><li>Ambience</li></ul>
+        </div>
+      </article>
+
+      <article class="vcard vcard--wide vcard--alt tilt reveal" data-delay="1">
+        <div class="vcard__media media player" data-yt="BMnjcC3Wtlk" data-list="PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE">
+          <img class="media__poster" src="https://i.ytimg.com/vi/BMnjcC3Wtlk/hqdefault.jpg" alt="DER BEGINN" />
+          <span class="media__scan" aria-hidden="true"></span>
+          <button class="playbtn playbtn--sm" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <a class="media__out" href="https://www.youtube.com/watch?v=BMnjcC3Wtlk&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div class="vcard__body">
+          <span class="tag tag--accent">Series opener</span>
+          <h3><a href="https://www.youtube.com/watch?v=BMnjcC3Wtlk&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">DER BEGINN</a></h3>
+          <p>The episode that set the tone for the whole series — intro design, pacing rules and the look that carried through every following upload.</p>
+          <ul class="chips"><li>Intro Design</li><li>Motion Graphics</li><li>Pacing</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EPISODES ══════════ -->
+<section class="section section--tight" id="episodes">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="eyebrow">02 — The full series</span>
+      <h2>Every episode I cut</h2>
+      <p>“Minecraft mit Luca” — click any episode to open it on YouTube.</p>
+    </header>
+
+    <div class="eps">
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=BMnjcC3Wtlk&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BMnjcC3Wtlk/mqdefault.jpg" alt="" /><i>01</i></span>
+        <span class="ep__title">DER BEGINN</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=Tlk0MuTyfGc&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/Tlk0MuTyfGc/mqdefault.jpg" alt="" /><i>02</i></span>
+        <span class="ep__title">ICH WURDE BEKLAUT</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=_bJZtFS6An4&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/_bJZtFS6An4/mqdefault.jpg" alt="" /><i>03</i></span>
+        <span class="ep__title">R.I.P.</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=rashDBPLE70&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/rashDBPLE70/mqdefault.jpg" alt="" /><i>04</i></span>
+        <span class="ep__title">ICH BIN GESTORBEN</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=36oKt1K8Ekw&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/36oKt1K8Ekw/mqdefault.jpg" alt="" /><i>05</i></span>
+        <span class="ep__title">MEINE ERSTEN DIAMANTEN</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=in2VqBJSg2g&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/in2VqBJSg2g/mqdefault.jpg" alt="" /><i>06</i></span>
+        <span class="ep__title">DIE ZOMBIE APOKALYPSE</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=XjUfABmkT4Q&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/XjUfABmkT4Q/mqdefault.jpg" alt="" /><i>07</i></span>
+        <span class="ep__title">DIE POLIZEI WAR BEI MIR ZUHAUSE</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=GqRtnRSKb1I&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/GqRtnRSKb1I/mqdefault.jpg" alt="" /><i>08</i></span>
+        <span class="ep__title">ICH HAB KEIN BOCK MEHR</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=aLh9_ZdyWMU&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/aLh9_ZdyWMU/mqdefault.jpg" alt="" /><i>09</i></span>
+        <span class="ep__title">ICH BAUE MEIN TRAUMHAUS</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=i3mLwXTgXag&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/i3mLwXTgXag/mqdefault.jpg" alt="" /><i>10</i></span>
+        <span class="ep__title">DIE GROSSE PIRATEN-FOLGE</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=4US4sECyhWo&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/4US4sECyhWo/mqdefault.jpg" alt="" /><i>11</i></span>
+        <span class="ep__title">WIR ENTDECKEN UNSERE WELT</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=DkzhBZhgyYA&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/DkzhBZhgyYA/mqdefault.jpg" alt="" /><i>12</i></span>
+        <span class="ep__title">DER STALL IST FERTIG</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=AJBWGlMtY2I&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/AJBWGlMtY2I/mqdefault.jpg" alt="" /><i>13</i></span>
+        <span class="ep__title">MEIN NEUER FREUND</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=3O8IFBnzvNc&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/3O8IFBnzvNc/mqdefault.jpg" alt="" /><i>14</i></span>
+        <span class="ep__title">DIE ZAUBERINSEL</span>
+      </a>
+      <a class="ep reveal" href="https://www.youtube.com/watch?v=K0M647VATJE&amp;list=PL-rndM8c6LgfRb6p8egsyzXhTnFE3KxQE" target="_blank" rel="noopener noreferrer">
+        <span class="ep__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/K0M647VATJE/mqdefault.jpg" alt="" /><i>15</i></span>
+        <span class="ep__title">ICH SPRENGE DIE WÜSTE MIT TNT</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SHORT-FORM / TIKTOK ══════════ -->
+<section class="section section--tight" id="shorts">
+  <div class="wrap">
+    <header class="sec-head sec-head--row reveal">
+      <div>
+        <span class="eyebrow">03 — Short-Form</span>
+        <h2>Vertical, fast, addictive</h2>
+        <p>Hook in the first two seconds, captions on beat, zero dead frames.</p>
+      </div>
+      <a class="tt-badge" href="https://www.tiktok.com/@laserluca" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .52.04.76.12v-3.2a5.9 5.9 0 0 0-.76-.05 5.77 5.77 0 1 0 5.77 5.77V9.01a7.35 7.35 0 0 0 4.31 1.38V7.3a4.28 4.28 0 0 1-3.34-1.48Z"/></svg>
+        <span><strong>@laserluca</strong><small>4M followers · 103M likes</small></span>
+      </a>
+    </header>
+
+    <!--
+      Add another one: copy a .short block, put the 19-digit TikTok video id
+      into data-tt and the full link into the .media__out href.
+    -->
+    <div class="shorts">
+      <article class="short reveal" data-tt="7654600746444279072">
+        <div class="media">
+          <iframe class="tt-embed" loading="lazy"
+                  src="https://www.tiktok.com/player/v1/7654600746444279072?music_info=0&amp;description=0&amp;rel=0"
+                  title="Buona Sera — TikTok"
+                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  allowfullscreen></iframe>
+          <a class="media__out" href="https://www.tiktok.com/@laserluca/video/7654600746444279072" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        </div>
+        <span class="short__meta"><b>Buona Sera</b><i>@laserluca</i></span>
+      </article>
+
+      <article class="short reveal" data-delay="1" data-tt="7599695460445588769">
+        <div class="media">
+          <iframe class="tt-embed" loading="lazy"
+                  src="https://www.tiktok.com/player/v1/7599695460445588769?music_info=0&amp;description=0&amp;rel=0"
+                  title="@selfiesandra — TikTok"
+                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  allowfullscreen></iframe>
+          <a class="media__out" href="https://www.tiktok.com/@laserluca/video/7599695460445588769" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        </div>
+        <span class="short__meta"><b>@selfiesandra</b><i>@laserluca</i></span>
+      </article>
+
+      <article class="short reveal" data-delay="2" data-tt="7639752403327274273">
+        <div class="media">
+          <iframe class="tt-embed" loading="lazy"
+                  src="https://www.tiktok.com/player/v1/7639752403327274273?music_info=0&amp;description=0&amp;rel=0"
+                  title="Dick &amp; Doof — TikTok"
+                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  allowfullscreen></iframe>
+          <a class="media__out" href="https://www.tiktok.com/@rtlplus/video/7639752403327274273" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        </div>
+        <span class="short__meta"><b>Dick &amp; Doof</b><i>@rtlplus</i></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="eyebrow">04 — Services</span>
+      <h2>What I do for you</h2>
+      <p>From raw footage to a finished upload — thumbnail included, if you want one.</p>
+    </header>
+
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <span class="svc__icon" aria-hidden="true">✂</span>
+        <b>Editing &amp; Pacing</b>
+        <span>Cuts on the beat, rhythm and tension that hold across the whole runtime.</span>
+      </div>
+      <div class="svc reveal" data-delay="1">
+        <span class="svc__icon" aria-hidden="true">◐</span>
+        <b>Color Grading</b>
+        <span>A consistent look across every clip — film-look or punchy, your call.</span>
+      </div>
+      <div class="svc reveal" data-delay="2">
+        <span class="svc__icon" aria-hidden="true">◈</span>
+        <b>Motion Design</b>
+        <span>Typography animations, overlays, transitions and intros in After Effects.</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc__icon" aria-hidden="true">♪</span>
+        <b>Sound Design</b>
+        <span>SFX, mixing and mastering so the edit still hits on phone speakers.</span>
+      </div>
+      <div class="svc reveal" data-delay="1">
+        <span class="svc__icon" aria-hidden="true">▤</span>
+        <b>Short-Form</b>
+        <span>9:16 Reels, Shorts and TikToks including captions and hook optimization.</span>
+      </div>
+      <div class="svc reveal" data-delay="2">
+        <span class="svc__icon" aria-hidden="true">◨</span>
+        <b>Thumbnails</b>
+        <span>Click-worthy thumbnails in Photoshop that match the video instead of baiting it.</span>
+      </div>
+    </div>
+
+    <div class="tools reveal">
+      <span class="tools__label">Editing stack</span>
+      <ul class="tools__list">
+        <li>Premiere Pro</li>
+        <li>After Effects</li>
+        <li>DaVinci Resolve</li>
+        <li>Photoshop</li>
+        <li>Blender</li>
+        <li>Audition</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PART II ══════════ -->
+<div class="part part--alt reveal" id="code">
+  <div class="wrap part__inner">
+    <span class="part__num">II</span>
+    <div>
+      <h2>Development</h2>
+      <p>The other half: desktop apps, game servers and tools I build from scratch.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="eyebrow">05 — Things I've built</span>
+      <h2>Software that ships</h2>
+      <p>Full server ecosystems, a custom game launcher and a pile of tools. All written by me, all in production.</p>
+    </header>
+
+    <div class="grid">
+      <article class="card card--wide tilt reveal">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag tag--accent">Desktop App</span>
+          <h3>Aurora Launcher</h3>
+          <p>A modern Minecraft launcher with mod management via Modrinth &amp; CurseForge. Native performance through Rust, interface in React.</p>
+          <ul class="chips"><li>Rust</li><li>Tauri 2</li><li>React 18</li><li>TypeScript</li></ul>
+        </div>
+        <div class="card__visual" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i></div>
+            <div class="mock__rows"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-delay="1">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag">Plugin</span>
+          <h3>NeoShop</h3>
+          <p>Category-based shop with buying and selling through the Vault economy. Fully configurable GUI.</p>
+          <ul class="chips"><li>Java</li><li>Vault</li><li>GUI</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-delay="2">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag">Plugin</span>
+          <h3>NeoScoreboard</h3>
+          <p>Configurable scoreboard with economy integration and a large placeholder system.</p>
+          <ul class="chips"><li>Java</li><li>Paper</li><li>Vault</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag">Plugin</span>
+          <h3>NeoTab</h3>
+          <p>Tab list with LuckPerms ranks, automatic sorting and custom header &amp; footer.</p>
+          <ul class="chips"><li>Java</li><li>LuckPerms</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-delay="1">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag">Plugin</span>
+          <h3>NeoTeams</h3>
+          <p>Team system with invites, roles and live display in the scoreboard.</p>
+          <ul class="chips"><li>Java</li><li>Scoreboard API</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-delay="2">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag tag--accent">Moderation</span>
+          <h3>SusGuard</h3>
+          <p>Detects suspicious player behaviour and gives staff a GUI to act on it instantly.</p>
+          <ul class="chips"><li>Java</li><li>Anti-Cheat</li></ul>
+        </div>
+      </article>
+
+      <article class="card card--wide card--alt tilt reveal">
+        <div class="card__glow" aria-hidden="true"></div>
+        <div class="card__body">
+          <span class="tag">Economy</span>
+          <h3>MoneyManager</h3>
+          <p>Complete economy management with a sell GUI, Vault bridge and EssentialsX integration — the backbone of the server.</p>
+          <ul class="chips"><li>Java</li><li>Vault</li><li>EssentialsX</li></ul>
+        </div>
+        <div class="card__visual" aria-hidden="true">
+          <div class="coin"><span>$</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="tools reveal">
+      <span class="tools__label">Dev stack</span>
+      <ul class="tools__list">
+        <li>Java</li>
+        <li>TypeScript</li>
+        <li>Rust</li>
+        <li>React</li>
+        <li>MySQL</li>
+        <li>Git</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROCESS ══════════ -->
+<section class="section" id="process">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="eyebrow">06 — Process</span>
+      <h2>How working together goes</h2>
+      <p>No paperwork, no waiting rooms. Four steps, then it's in your hands.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__num">01</span>
+        <h3>Reach out</h3>
+        <p>Message me on Discord with what you need. A few sentences and a reference are enough.</p>
+      </li>
+      <li class="step reveal" data-delay="1">
+        <span class="step__num">02</span>
+        <h3>Quote</h3>
+        <p>You get a concept, a deadline and a fixed price back. No hidden costs.</p>
+      </li>
+      <li class="step reveal" data-delay="2">
+        <span class="step__num">03</span>
+        <h3>Build</h3>
+        <p>You send the footage or the spec, I send you a first cut or a working build.</p>
+      </li>
+      <li class="step reveal" data-delay="3">
+        <span class="step__num">04</span>
+        <h3>Revisions &amp; delivery</h3>
+        <p>Two revision rounds are included, then you get the final export in full quality.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <span class="eyebrow">07 — Contact</span>
+      <h2>Let's make something.</h2>
+      <p>Discord is the fastest way to reach me. Usually answering within a few hours.</p>
+
+      <div class="cta__actions">
+        <a href="https://discord.com/users/628395112547876896" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg magnetic">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__dc"><path d="M20.32 4.57A19.8 19.8 0 0 0 15.43 3c-.24.42-.5.98-.69 1.43a18.3 18.3 0 0 0-5.49 0C9.06 3.98 8.79 3.42 8.55 3a19.7 19.7 0 0 0-4.9 1.57C.55 9.21-.29 13.73.13 18.19A19.9 19.9 0 0 0 6.15 21c.49-.66.92-1.37 1.29-2.11-.71-.27-1.38-.6-2.02-.98.17-.13.34-.26.5-.4a14.2 14.2 0 0 0 12.15 0c.16.14.33.27.5.4-.64.38-1.32.71-2.03.98.37.74.8 1.45 1.29 2.11a19.9 19.9 0 0 0 6.03-2.81c.5-5.17-.84-9.65-3.54-13.62ZM8.02 15.45c-1.18 0-2.15-1.09-2.15-2.42 0-1.34.95-2.43 2.15-2.43s2.17 1.1 2.15 2.43c0 1.33-.95 2.42-2.15 2.42Zm7.96 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.34.95-2.43 2.15-2.43s2.16 1.1 2.14 2.43c0 1.33-.94 2.42-2.14 2.42Z"/></svg>
+          Open Discord
+        </a>
+        <button class="btn btn--ghost btn--lg" id="copyBtn" data-copy="func1on">
+          <span>Copy @func1on</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">func1on<span class="brand__dot">.</span></span></span>
+    <p>© <span id="year">2026</span> func1on — aka Pepa · Editor &amp; Developer</p>
+    <span class="footer__links">
+      <a href="https://www.youtube.com/@luca" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <a href="https://discord.com/users/628395112547876896" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+    </span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
